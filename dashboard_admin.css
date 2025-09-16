@@ -1,0 +1,486 @@
+/* Google Fonts Import for Cyberpunk Aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* CSS Reset & Global Variables */
+:root {
+    /* Primary Colors - Cyberpunk Theme */
+    --primary-dark: #0a0b1e;
+    --primary-blue: #0a3bce;
+    --primary-cyan: #00e5ff;
+    --neon-blue: #1a9fff;
+    --neon-cyan: #4efff8;
+    
+    /* Accent Colors */
+    --accent-pink: #f700ff;
+    --accent-yellow: #ffd60a;
+    
+    /* UI Colors */
+    --glass-bg: rgba(10, 11, 30, 0.7);
+    --glass-border: rgba(0, 229, 255, 0.2);
+    --glass-highlight: rgba(0, 229, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    
+    /* Shadows & Effects */
+    --neon-glow: 0 0 10px rgba(0, 229, 255, 0.7), 0 0 20px rgba(0, 229, 255, 0.5);
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    /* Dimensions */
+    --header-height: 70px;
+    --border-radius-sm: 6px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 24px;
+    
+    /* Animations */
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Rajdhani', sans-serif;
+    background-color: var(--primary-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.highlight-text {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+/* Cyberpunk Background */
+#blockchain-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(10, 59, 206, 0.3), transparent 70%),
+                radial-gradient(circle at bottom left, rgba(0, 229, 255, 0.2), transparent 70%),
+                var(--primary-dark);
+    z-index: -2;
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Glassmorphism Components */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+    margin: 2rem 0;
+    transition: all var(--transition-speed) ease;
+}
+
+.glass-panel:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.glass-card:hover {
+    border-color: var(--neon-cyan);
+    background: linear-gradient(to bottom right, var(--glass-bg), rgba(0, 229, 255, 0.1));
+}
+
+/* Layout Containers */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+main {
+    padding: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header & Navigation */
+header {
+    height: var(--header-height);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 11, 30, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.logo-container h1 {
+    font-size: 1.5rem;
+    z-index: 1;
+}
+
+.logo-glow {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+    opacity: 0.6;
+    filter: blur(8px);
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+    100% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.glass-nav ul {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.glass-nav a {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-speed) ease;
+}
+
+.glass-nav a:hover, .glass-nav a.active {
+    background: var(--glass-highlight);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+/* Updated Disconnect Wallet Button */
+.wallet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 140px;
+    height: 45px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    background: linear-gradient(to right, #8be3fc, #576bff);
+    box-shadow: 0 10px 20px -5px rgba(97, 118, 238, 0.5);
+    transition: all var(--transition-speed) ease-in-out;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.wallet-btn:hover {
+    box-shadow: none;
+    transform: translateY(2px);
+}
+
+.wallet-btn:active {
+    transform: scale(0.96) translateY(3px);
+}
+
+.wallet-btn svg {
+    fill: white;
+    height: 1.2em;
+    transition: transform 0.2s ease-in-out;
+}
+
+.wallet-btn:hover svg {
+    transform: rotate(20deg);
+}
+
+/* Admin Dashboard */
+.admin-dashboard {
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-indicator.verified {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.pending {
+    background: var(--accent-yellow);
+    box-shadow: 0 0 10px var(--accent-yellow);
+}
+
+.admin-section {
+    margin-bottom: 3rem;
+}
+
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  
+.user-management select, .user-management input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.user-management select:focus, .user-management input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.neon-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(to right, #8be3fc, #576bff);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.neon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--neon-glow);
+}
+
+.neon-btn.small {
+    padding: 0.5rem 1rem;
+    font-size: 12px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th, .user-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--glass-border);
+    text-align: left;
+}
+
+.user-table th {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    transition: all var(--transition-speed) ease;
+    text-align: center;
+}
+
+.stat-card:hover {
+    border-color: var(--neon-cyan);
+    background: linear-gradient(to bottom right, var(--glass-bg), rgba(0, 229, 255, 0.1));
+}
+
+.log-container {
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan) var(--primary-dark);
+}
+
+.log-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: var(--primary-dark);
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background-color: var(--neon-cyan);
+    border-radius: 10px;
+}
+
+.log-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.log-message {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.log-timestamp {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+/* Footer Styles */
+footer {
+    margin-top: auto;
+    padding: 20px;
+    width: 100%;
+    background: rgba(10, 11, 30, 0.8);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    border-top: 1px solid rgba(0, 229, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px 0;
+}
+
+.footer-logo {
+    text-align: left;
+}
+
+.footer-bottom {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.user-management,
+.user-list {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .user-management,
+  .user-list {
+    flex: 1 1 48%;
+    max-width: 48%;
+  }
+}
+.user-list {
+    overflow-x: auto;
+  }
+  
+  .user-table {
+    min-width: 700px; /* ensures proper table layout */
+  }
+  
+  /* Fix: Dropdown role visibility in dark theme */
+select, option {
+    background-color: var(--primary-dark);
+    color: var(--text-primary);
+  }
+  
+  option {
+    padding: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+  }
+  
+  /* Optional: Hover effect for dropdown options */
+  option:hover {
+    background-color: rgba(0, 229, 255, 0.2);
+    color: var(--text-primary);
+  }
+  

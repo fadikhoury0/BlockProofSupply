@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlockProofSupply™ - Manufacturer Dashboard</title>
+  <link rel="stylesheet" href="dashboard_manufacturer.css"/>
+  <link rel="icon" href="data:," />
+
+  <!-- Flatpickr Dark Calendar -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css" />
+
+  <!-- Leaflet core (OSM) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer
+  ></script>
+
+  <!-- Geocoder plugin -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"
+  />
+  <script
+    src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"
+    defer
+  ></script>
+
+  <!-- Ethers.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+  <!-- Flatpickr -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <!-- Wallet & Dashboard JS -->
+  <script defer src="wallet.js"></script>
+  <script defer src="dashboard_manufacturer.js"></script>
+
+  <style>
+    /* Map‑picker modal */
+    #mapModal {
+      position: fixed; top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    #mapContainer {
+      width: 80vw; height: 60vh;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    #mapClose {
+      position: absolute; top:8px; right:8px;
+      background:#d9534f; color:#fff;
+      border:none; border-radius:4px;
+      padding:6px 10px; cursor:pointer;
+      z-index:1001;
+    }
+    /* Picker button */
+    #locationPickerBtn {
+      position:absolute; top:32px; right:8px;
+      background:#fff; border:1px solid #ccc;
+      border-radius:4px; padding:6px;
+      cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+    #locationPickerBtn svg {
+      width:20px; height:20px; fill:#007bff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>BlockProofSupply™</h1>
+      <p>Transparent · Immutable · Verifiable Tuna Supply Chain</p>
+    </div>
+    <nav class="glass-nav">
+      <ul>
+        <li><a href="./LandingPage.html">Home</a></li>
+        <li><a href="./Tracking.html">Tracking</a></li>
+        <li>
+          <button id="disconnectWallet" class="wallet-btn" style="display: none;">
+            Disconnect          
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="main-content glass-panel">
+      <h1 class="title gradient-text">Manufacturer Dashboard</h1>
+
+      <!-- Process Tuna Batch Form -->
+      <div class="fisherman-form glass-card">
+        <h2>Process Tuna Batch</h2>
+        <form id="manufacturingForm">
+          <div class="form-group">
+            <label for="batchLookup">Batch ID</label>
+            <input type="text" id="batchLookup" name="batchLookup" placeholder="e.g., BATCH-1712072400000" required />
+            <button type="button" id="lookupBtn" class="role-btn" style="margin-top: 12px;">Load Batch Info</button>
+          </div>
+
+          <div id="productPreview" class="glass-card" style="display:none; margin-top: 10px;">
+            <h3>📦 Batch Details</h3>
+            <p><strong>🐟 Fish Type:</strong> <span id="previewType">-</span></p>
+            <p><strong>📝 Metadata:</strong> <span id="previewMetadata">-</span></p>
+            <p><strong>🔁 Status:</strong> <span id="previewStatus">-</span></p>
+          </div>
+
+          <div class="form-group">
+            <label for="tunaType">Tuna Type</label>
+            <input type="text" id="tunaType" name="tunaType" required />
+          </div>
+
+          <div class="form-group">
+            <label for="size">Size (kg)</label>
+            <input type="number" id="size" name="size" required />
+          </div>
+
+          <div class="form-group">
+            <label for="productType">Product Type</label>
+            <select id="productType" name="productType" required>
+              <option value="" disabled selected>Select product type</option>
+              <option value="Fillet">Fillet</option>
+              <option value="Canned">Canned</option>
+              <option value="Frozen">Frozen</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="packaging">Packaging Material</label>
+            <select id="packaging" name="packaging">
+              <option value="" selected>-- Select Packaging --</option>
+              <option value="Vacuum Seal">Vacuum Seal</option>
+              <option value="Plastic Wrap">Plastic Wrap</option>
+              <option value="Glass Jar">Glass Jar</option>
+              <option value="Metal Can">Metal Can</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="temperature">Storage Temperature (°C)</label>
+            <input type="number" step="0.1" id="temperature" name="temperature" required />
+          </div>
+
+          <!-- Facility Location picker -->
+          <div class="form-group" style="position:relative;">
+            <label for="facilityLocation">Facility Location</label>
+            <input type="text" id="facilityLocation" name="facilityLocation" placeholder="Pick on map…" required readonly />
+            <button type="button" id="locationPickerBtn" title="Pick on map">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75
+                         7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5
+                         s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dates & inspector -->
+          <div class="form-group">
+            <label for="productionDate">Production Date</label>
+            <input type="text" id="productionDate" name="productionDate" placeholder="Select production date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="expiryDate">Expiry Date</label>
+            <input type="text" id="expiryDate" name="expiryDate" placeholder="Select expiry date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inspector">Inspector Name</label>
+            <input type="text" id="inspector" name="inspector" required />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Optional notes like delay reason or cold storage issues"
+              required
+              style="
+                resize: vertical;
+                padding: 14px 15px;
+                border-radius: 12px;
+                border: 1px solid var(--glass-border);
+                background: rgba(0, 13, 26, 0.6);
+                color: var(--text-primary);
+                font-size: 15px;
+                width: 100%;
+                box-sizing: border-box;
+              "
+            ></textarea>
+          </div>  
+
+          <button type="submit" class="role-btn">Process Batch</button>
+        </form>
+      </div>
+
+      <div id="processingResult" class="result-box" style="display: none;">
+        <p id="processingIdResult"></p>
+        <p id="processingCostResult"></p>
+        <p id="processingBlockNumber"></p>
+      </div>
+
+      <!-- Revert Section -->
+      <section class="main-content glass-panel">
+        <h2 class="title gradient-text">Revert Batch</h2>
+        <div class="glass-card" id="revertSection">
+          <div class="form-group">
+            <label for="revertBatchId">Enter Batch ID to Revert</label>
+            <input type="text" id="revertBatchId" placeholder="e.g., BATCH-1712072400000" required />
+          </div>
+          <button id="revertButton" class="role-btn" style="background-color: #d9534f;">Revert Batch</button>
+          <div id="revertResult" style="display: none;">
+            <p id="revertStatus"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Map Picker Modal -->
+  <div id="mapModal">
+    <div id="mapContainer"></div>
+    <button id="mapClose">Close</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Contact Information</h3>
+        <p>Location: Lebanon</p>
+        <p>Phone: +961 76 995 905</p>
+        <p>Since 2025</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BlockProof Supply Chain. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Flatpickr Initialization -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      flatpickr("#productionDate", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "F j, Y",
+        theme: "dark",
+        minDate: "today"
+      });
+      flatpickr("#expiryDate", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "F j, Y",
+        theme: "dark",
+        minDate: "today"
+      });
+    });
+  </script>
+</body>
+</html>

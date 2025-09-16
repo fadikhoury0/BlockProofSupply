@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlockProof Supply - Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard_admin.css" />
+  <link rel="icon" href="data:," />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script defer src="wallet.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+
+<body>
+  <div id="blockchain-bg"></div>
+  <div class="noise-overlay"></div>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-glow"></div>
+      <h1>🔗 <span class="gradient-text">BlockProof</span> Supply</h1>
+    </div>
+    <nav class="glass-nav">
+      <ul>
+        <li>
+
+              <li><a href="./LandingPage.html">Home</a></li>
+              <li><a href="Tracking.html" class="nav-link">Tracking</a></li>
+              <li>
+          <button id="disconnectWallet" class="wallet-btn" style="display: none;">Disconnect</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="glass-panel admin-dashboard">
+      <div class="dashboard-header">
+        <h2 class="highlight-text">Admin Control Center</h2>
+        <div class="status-indicator verified"></div>
+      </div>
+
+      <!-- 🔐 User Management -->
+      <section class="admin-section">
+        <h3>User Management</h3>
+        <div class="grid-container">
+          <div class="glass-card user-management">
+            <h4>Register / Edit User</h4>
+            <form id="userForm">
+              <div class="form-group">
+                <label for="userAddress">User Wallet Address</label>
+                <input type="text" id="userAddress" required placeholder="0x..." />
+              </div>
+
+              <div class="form-group">
+                <label for="userRole">Role</label>
+                <select id="userRole" required>
+                  <option value="">Select Role</option>
+                  <option value="1">Fisherman</option>
+                  <option value="2">Transportation</option>
+                  <option value="3">Manufacturer</option>
+                  <option value="4">Supplier</option>
+                  <option value="5">Retailer</option>
+                  <option value="6">Admin</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="userName">Name</label>
+                <input type="text" id="userName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="userOrg">Organization</label>
+                <input type="text" id="userOrg" required />
+              </div>
+
+              <button type="submit" class="neon-btn">Register / Update</button>
+              <button type="button" class="neon-btn" id="activateBtn">Activate</button>
+              <button type="button" class="neon-btn" id="deactivateBtn">Deactivate</button>
+              <button type="button" class="neon-btn" id="removeBtn">Remove</button>
+            </form>
+          </div>
+
+          <div class="glass-card user-list">
+            <h4>Registered Users</h4>
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Address</th>
+                  <th>Role</th>
+                  <th>Name</th>
+                  <th>Org</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 📊 Transaction Stats -->
+      <section class="admin-section">
+        <h3>Transaction Monitoring</h3>
+        <div class="grid-container">
+          <div class="stat-card">
+            <h4>Total Products</h4>
+            <p id="totalTx">0</p>
+          </div>
+          <div class="stat-card">
+            <h4>In Progress</h4>
+            <p id="pendingTx">0</p>
+          </div>
+          <div class="stat-card">
+            <h4>Last Product Timestamp</h4>
+            <p id="lastVerified">-</p>
+          </div>
+          <div class="stat-card">
+            <h4>Total Gas Fees</h4>
+            <p id="totalGasUsed">Loading...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🧾 System Logs -->
+      <section class="admin-section">
+        <h3>System Logs</h3>
+        <div class="glass-card log-container">
+          <div class="log-entry" id="systemLogs">
+            <!-- Logs populated dynamically -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="glass-panel">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h2>🔗 BlockProof Supply</h2>
+        <p>Blockchain-Powered Supply Chain Verification</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BlockProof Supply Chain. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Public Tuna QR</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ✅ Ethers.js -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" defer></script>
+
+  <!-- ✅ QR Code Generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js" defer></script>
+
+  <!-- ✅ Public QR Code Logic -->
+  <script src="PublicQR.js" defer></script>
+</head>
+<body>
+  <!-- 🌐 Backgrounds -->
+  <div id="blockchain-bg"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- 🚀 Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-glow"></div>
+      <h1 class="gradient-text">BlockProofSupply™</h1>
+    </div>
+    <nav class="glass-nav">
+      <ul>
+        <li><a href="./LandingPage.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🧾 Main Display -->
+  <main class="container hero-section">
+    <div class="hero-content">
+      <h2 class="gradient-text">Scan to Trace Your Tuna</h2>
+      <p class="subtitle">This page shows all delivered tuna batch QR codes</p>
+
+      <!-- ✅ Multiple QR Display Section -->
+      <div id="qrCodeContainer" style="display: none;">
+        <!-- Dynamically generated QR codes will be inserted here by JS -->
+      </div>
+
+      <!-- ❌ No QR fallback -->
+      <p id="noQrNotice" style="margin-top: 2rem;">
+        🕓 No completed tuna batch yet. Once a Retailer submits a product, the QR codes will be shown here.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlockProofSupply™ - Fisherman Dashboard</title>
+  <link rel="stylesheet" href="dashboard_fisherman.css"/>
+  <link rel="icon" href="data:," />
+
+  <!-- Flatpickr (Dark Theme) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css" />
+
+  <!-- Leaflet core (OSM) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer
+  ></script>
+
+  <!-- Geocoder plugin -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"
+  />
+  <script
+    src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"
+    defer
+  ></script>
+
+  <!-- Ethers.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+  <!-- Flatpickr -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <!-- Your Scripts -->
+  <script defer src="wallet.js"></script>
+  <script defer src="fisherman.js"></script>
+
+  <style>
+    /* Modal styles for map picker */
+    #mapModal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    #mapContainer {
+      position: relative;
+      width: 80vw;
+      height: 60vh;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    #mapClose {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: #d9534f;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    /* map‑picker button styling */
+    #locationPickerBtn {
+      position: absolute;
+      top: 32px;
+      right: 8px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    #locationPickerBtn svg {
+      width: 20px;
+      height: 20px;
+      fill: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>BlockProofSupply™</h1>
+      <p>Transparent · Immutable · Verifiable Tuna Supply Chain</p>
+    </div>
+    <div class="header-actions">
+      <nav class="glass-nav">
+        <ul class="nav-links">
+          <li><a href="./LandingPage.html">Home</a></li>
+          <li><a href="Tracking.html" class="nav-link">Tracking</a></li>
+          <li><button id="disconnectWallet" class="wallet-btn">Disconnect</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <!-- Log New Tuna Batch Section -->
+    <section class="main-content glass-panel">
+      <h1 class="title gradient-text">Fisherman Dashboard</h1>
+      <div class="fisherman-form glass-card">
+        <h2>Log New Tuna Batch</h2>
+        <form id="tunaBatchForm" novalidate>
+          <div class="form-group">
+            <label for="fishType">Fish Type/Name</label>
+            <input type="text" id="fishType" name="fishType" required />
+          </div>
+          <div class="form-group" style="position: relative;">
+            <label for="location">Location</label>
+            <!-- now readonly -->
+            <input
+              type="text"
+              id="location"
+              name="location"
+              required
+              readonly
+              placeholder="Choose via the map picker…"
+            />
+            <button type="button" id="locationPickerBtn" title="Open map">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75
+                         7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5
+                         s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="form-group">
+            <label for="fishSize">Size (kg)</label>
+            <input type="number" id="fishSize" name="fishSize" required />
+          </div>
+          <div class="form-group">
+            <label for="catchTime">Catch Time</label>
+            <input
+              type="text"
+              id="catchTime"
+              name="catchTime"
+              placeholder="Select date & time"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="fishingMethod">Fishing Method</label>
+            <select id="fishingMethod" name="fishingMethod" required>
+              <option value="">-- Select Method --</option>
+              <option value="Net">Net</option>
+              <option value="Line">Line</option>
+              <option value="Trawling">Trawling</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vesselName">Boat / Vessel Name</label>
+            <input type="text" id="vesselName" name="vesselName" required />
+          </div>
+          <div class="form-group">
+            <label for="fishGrade">Fish Grade (1–10)</label>
+            <input
+              type="number"
+              id="fishGrade"
+              name="fishGrade"
+              min="1"
+              max="10"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="weather">Weather Condition</label>
+            <select id="weather" name="weather" required>
+              <option value="">-- Select Weather --</option>
+              <option value="Calm">Calm</option>
+              <option value="Windy">Windy</option>
+              <option value="Stormy">Stormy</option>
+              <option value="Rainy">Rainy</option>
+              <option value="Sunny">Sunny</option>
+            </select>
+          </div>
+          <button type="submit" class="role-btn">Log Batch</button>
+        </form>
+      </div>
+      
+      <div id="batchResult" style="display: none;">
+        <p id="batchIdResult"></p>
+        <p id="transactionCostResult"></p>
+      </div>
+    </section>
+
+    <!-- Revert Section -->
+    <section class="main-content glass-panel">
+      <h2 class="title gradient-text">Revert Batch</h2>
+      <div class="glass-card" id="revertSection">
+        <div class="form-group">
+          <label for="revertBatchId">Enter Batch ID</label>
+          <input type="text" id="revertBatchId" placeholder="e.g., BATCH-12345" required />
+        </div>
+        <button id="revertButton" class="role-btn" style="background-color: #d9534f;">
+          Revert Batch
+        </button>
+        <div id="revertResult" style="display: none;">
+          <p id="revertStatus"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Map Picker Modal -->
+  <div id="mapModal">
+    <div id="mapContainer"></div>
+    <button id="mapClose">Close</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Contact Information</h3>
+        <p>Location: Lebanon</p>
+        <p>Phone: +961 76 995 905</p>
+        <p>Since 2025</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BlockProof Supply Chain. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Flatpickr Init -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      flatpickr("#catchTime", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        altInput: true,
+        altFormat: "F j, Y (h:i K)",
+        theme: "dark",
+        minDate: "today"
+      });
+    });
+  </script>
+</body>
+</html>

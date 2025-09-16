@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Tuna - BlockProofSupply™</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="Tracking.css" />
+  <link rel="icon" href="data:," />
+
+  <!-- Ethers.js -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <!-- Scripts -->
+  <script defer src="wallet.js"></script>
+  <script defer src="Tracking.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <h1>BlockProofSupply™</h1>
+      <p>Transparent · Immutable · Verifiable Tuna Supply Chain</p>
+    </div>
+    <nav class="glass-nav">
+      <ul>
+        <li><a href="./LandingPage.html">Home</a></li>
+        <li><a href="./Tracking.html" class="active">Tracking</a></li>
+        <li id="backToAdminNavItem" style="display: none;">
+          <a href="#" id="backToAdminBtn" class="nav-btn">Back to Admin</a>
+        </li>
+      </ul>
+    </nav>
+    
+  </header>
+
+  <main class="tracking-page">
+    <!-- Search Section -->
+    <section class="track-header glass-panel">
+      <h2>Track Your Tuna Batch</h2>
+      <div class="search-container">
+        <label for="batchId" class="visually-hidden">Batch ID</label>
+        <input type="text" id="batchId" placeholder="Enter Batch ID (e.g., BATCH-1712072400000)" />
+        <button class="track-btn neon-btn" onclick="fetchBatchDetails()">🔍 Track</button>
+      </div>
+    </section>
+
+
+    <!-- Progress Bar -->
+    <section class="tracking-container">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-completed" id="progress"></div>
+        </div>
+        <div class="stage-labels">
+          <span>Caught</span>
+          <span>Transit</span>
+          <span>Processed</span>
+          <span>Packaged</span>
+          <span>Delivered</span>
+        </div>
+      </div>
+
+      <!-- Timeline entries -->
+      <div id="trackingTimeline" class="tracking-timeline">
+        <!-- Populated by Tracking.js -->
+      </div>
+    </section>
+
+    <!-- Product Metadata Section -->
+    <section id="productMetadataSection" class="glass-card" style="display: none;">
+      <h2>Product Metadata</h2>
+      <div class="product-metadata">
+        <div><strong>🐟 Fish Type:</strong> <span id="fishType">-</span></div>
+        <div><strong>⚖️ Size:</strong> <span id="fishSize">-</span></div>
+        <div><strong>📍 Current Location:</strong> <span id="currentLocation">-</span></div>
+        <div><strong>🌡️ Temperature:</strong> <span id="currentTemperature">-</span></div>
+      </div>
+    </section>
+
+    <!-- Blockchain Info -->
+    <section class="verification-summary glass-card">
+      <h2>Blockchain Verification</h2>
+      <div class="verification-details">
+        <div class="verification-item">
+          <h3>📄 Transaction Hash</h3>
+          <p id="transactionHash">-</p>
+        </div>
+        <div class="verification-item">
+          <h3>⛓️ Block Number</h3>
+          <p id="blockNumber">-</p>
+        </div>
+        <div class="verification-item">
+          <h3>⏱️ Timestamp</h3>
+          <p id="timestamp">-</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contact">
+      <h3>Contact Information</h3>
+      <p>Email: info@blockproofsupply.io</p>
+      <p>Phone: +961 76 995 905</p>
+      <p>Location: Lebanon</p>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BlockProof Supply Chain. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
